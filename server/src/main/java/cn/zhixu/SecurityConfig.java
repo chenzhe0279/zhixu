@@ -61,7 +61,7 @@ class SecurityConfig {
                 .requestMatchers("/api/blog/**").denyAll()
                 .requestMatchers("/api/accounts/**", "/api/audit/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
-                .requestMatchers(HttpMethod.PUT, "/api/password").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/password", "/api/arcade/best").authenticated()
                 .requestMatchers("/api/enrollments/**").hasAnyRole("ADMIN","STAFF")
                 .requestMatchers("/api/**").hasRole("ADMIN")
                 .anyRequest().denyAll())

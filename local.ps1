@@ -18,7 +18,7 @@ if (-not (Test-Path $Maven)) { $Maven='mvn.cmd' }
 # Isolate Maven from global repositories and mirrors during the local demo.
 $settings="$state/settings.xml"
 if (-not (Test-Path $settings)) { '<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"></settings>' | Set-Content $settings }
-if ($Action -eq 'build' -or $Action -eq 'start' -and -not (Test-Path 'server/target/zhixu-1.1.0.jar')) {
+if ($Action -eq 'build' -or $Action -eq 'start' -and -not (Test-Path 'server/target/zhixu-1.2.0.jar')) {
   npm.cmd --prefix web ci --no-fund
   if ($LASTEXITCODE) { throw 'npm ci failed' }
   npm.cmd --prefix web run build
@@ -147,7 +147,7 @@ if ($Action -eq 'test') {
   if ($LASTEXITCODE) { throw 'Tests failed' }
 }
 if ($Action -eq 'start') {
-  Start-LocalService app $java @("-Djava.io.tmpdir=$state/tmp",'-jar',"$PSScriptRoot/server/target/zhixu-1.1.0.jar") 18086
+  Start-LocalService app $java @("-Djava.io.tmpdir=$state/tmp",'-jar',"$PSScriptRoot/server/target/zhixu-1.2.0.jar") 18086
   for ($i=0;$i -lt 40;$i++) {
     try {
       $health=Invoke-RestMethod 'http://127.0.0.1:18086/actuator/health' -TimeoutSec 3

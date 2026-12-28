@@ -1,0 +1,22 @@
+知序空间 1.2.0 本机验收
+Java 21 / Spring Boot 3.5.14 / MySQL 8.0.46 / Redis 8.2.3 / Vue 3
+SHA256 (zhixu-1.2.0.jar) = DAA86B0644A9E7D77A1C99317C01AC80C1D0128DD65B160047A53C203242A0EF
+
+前端类型检查与构建通过，Flyway V3 个人最高分表迁移成功。
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 37.27 s -- in cn.zhixu.AccessIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.399 s -- in cn.zhixu.ArcadeIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.244 s -- in cn.zhixu.BlogIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.531 s -- in cn.zhixu.RegistrarConcurrencyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.203 s -- in cn.zhixu.RegistrarIntegrationTest
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ok 1 e2e\arcade.spec.ts:9:1 › 飞船操控、暂停续玩与手机布局 (5.5s)
+  ok 2 e2e\arcade.spec.ts:32:1 › 记忆翻牌完成后在本机保留最高分 (3.2s)
+  ok 3 e2e\arcade.spec.ts:53:1 › 数字合成单次移动只合并一次，支持滑动与键盘 (2.4s)
+  ok 4 e2e\smoke.spec.ts:21:1 › 工作台、七个入口和窄屏导航 (12.6s)
+  ok 5 e2e\smoke.spec.ts:58:1 › 新增、检索、档案查看与删除，统计更新 (5.2s)
+  ok 6 e2e\smoke.spec.ts:86:1 › 建班、导入、建课、批量选课、登分与档案联动 (7.5s)
+  ok 7 e2e\space.spec.ts:12:1 › 统一入口、访客阅读、筛选、归档和教务入口 (11.5s)
+  ok 8 e2e\space.spec.ts:59:1 › 同一会话切换系统，独立访客核对草稿、发布、更新和撤回 (12.4s)
+  8 passed (1.0m)

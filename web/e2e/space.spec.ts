@@ -14,7 +14,7 @@ test('统一入口、访客阅读、筛选、归档和教务入口', async ({ pa
   page.on('pageerror', (err) => errors.push(err.message))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: '应用中心' })).toBeVisible()
-  await expect(page.locator('.app-tile')).toHaveCount(2)
+  await expect(page.locator('.app-tile')).toHaveCount(3)
   await capture(page, 'portal')
   await page.setViewportSize({ width: 375, height: 812 })
   await capture(page, 'portal-mobile')

@@ -361,8 +361,8 @@ kbd {
 }
 .app-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 27px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 .app-tile {
   background: white;
@@ -407,8 +407,8 @@ kbd {
   box-shadow: 0 1px 5px #2949730c;
 }
 .tile-line {
-  gap: 16px;
-  padding: 25px 19px 19px;
+  gap: 12px;
+  padding: 20px 14px 16px;
 }
 .tile-icon,
 .tile-arrow {
@@ -421,13 +421,13 @@ kbd {
   flex: none;
 }
 .tile-text h2 {
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 680;
   letter-spacing: 0.02em;
 }
 .tile-text p {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 13px;
   color: #6b7a90;
 }
 .tile-arrow {
@@ -496,6 +496,16 @@ kbd {
   letter-spacing: 0.04em;
 }
 
+@media (max-width: 1120px) {
+  .app-grid:not(.rows) .tile-icon {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-width: 920px) {
+  .app-grid:not(.rows) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 980px) {
   .app-grid {
     gap: 16px;
@@ -530,6 +540,9 @@ kbd {
   }
 }
 @media (max-width: 740px) {
+  .app-grid:not(.rows) .tile-icon {
+    display: flex;
+  }
   .portal-header {
     height: 64px;
     padding: 0 18px;
@@ -612,6 +625,9 @@ kbd {
   }
 }
 @media (max-width: 380px) {
+  .app-grid:not(.rows) .tile-icon {
+    display: none;
+  }
   .tile-icon {
     display: none;
   }

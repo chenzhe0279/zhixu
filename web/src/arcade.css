@@ -1,0 +1,362 @@
+.arcade {
+  --panel: #242143;
+  --border: #413c65;
+  --light: #f6f5ff;
+  --muted: #bbb7d6;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 76% 12%, #352557 0%, transparent 53%),
+    radial-gradient(ellipse at 5% 96%, #1b3151 0%, transparent 49%), #13132a;
+  color: var(--light);
+  padding: 0 5% 24px;
+}
+.arcade :is(h1, h2) {
+  color: inherit;
+}
+.arcade-nav,
+.arcade-nav a,
+.arcade-nav button,
+.arcade-nav h1,
+.player,
+.arcade-menu button,
+.console-header,
+.readout,
+.console-bottom,
+.controls,
+.start,
+.arcade footer,
+.stats {
+  display: flex;
+  align-items: center;
+}
+.arcade-nav,
+.arcade-layout,
+.arcade footer {
+  max-width: 1120px;
+  margin: auto;
+}
+.arcade-nav {
+  height: 94px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.arcade-nav a,
+.arcade-nav button,
+.player {
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.arcade-nav a:hover,
+.arcade-nav button:hover {
+  color: white;
+}
+.arcade-nav h1 {
+  font-size: 23px;
+  letter-spacing: 0.055em;
+  gap: 12px;
+}
+.arcade-nav h1 svg {
+  color: #64eade;
+}
+.player {
+  max-width: 160px;
+  overflow-wrap: anywhere;
+}
+.arcade-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-top: 24px;
+}
+.arcade-menu,
+.console {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 16px 50px #0c0c241f;
+}
+.arcade-menu {
+  padding: 22px 15px 17px;
+}
+.arcade-menu h2 {
+  font-size: 15px;
+  color: var(--muted);
+  padding: 0 11px 15px;
+}
+.arcade-menu button {
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 11px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.arcade-menu button:hover {
+  background: #37345b;
+}
+.arcade-menu button[aria-pressed='true'] {
+  background: #403762;
+  border-color: #655a97;
+}
+.arcade-menu small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 450;
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: color-mix(in srgb, var(--color) 12%, transparent);
+  color: var(--color);
+  border-radius: 13px;
+}
+.arcade-menu p {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 15px;
+}
+.console {
+  padding: 18px 20px 20px;
+  min-width: 0;
+}
+.console-header {
+  gap: 24px;
+  padding: 3px 4px 18px;
+}
+.console-header h2 {
+  margin-right: auto;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+.readout {
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.readout svg {
+  color: #ffca64;
+}
+.readout strong {
+  color: var(--light);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #16162d;
+  overflow: hidden;
+  min-height: 240px;
+}
+.console-bottom {
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 4px 0;
+}
+.console-bottom p {
+  color: #d6d3e8;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.controls {
+  gap: 10px;
+}
+.start,
+.restart {
+  height: 43px;
+  justify-content: center;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+.start {
+  background: #67efda;
+  color: #122b34;
+  font-weight: 700;
+  gap: 9px;
+  padding: 0 21px;
+  min-width: 128px;
+}
+.start:hover {
+  background: #9af8ed;
+}
+.restart {
+  width: 43px;
+  border: 1px solid #59557b;
+  color: #d6d3e8;
+}
+.restart:hover {
+  background: #413b66;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #14132bef;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  z-index: 2;
+}
+.overlay h2 {
+  font-size: 27px;
+}
+.overlay span {
+  font-size: 16px;
+  color: #e4e3ff;
+}
+.arcade footer {
+  justify-content: center;
+  gap: 25px;
+  font-size: 12px;
+  color: #a8a6c6;
+  padding-top: 25px;
+}
+.arcade-error {
+  color: #ffa1ad;
+  margin-top: 14px;
+}
+.puzzle {
+  width: min(90%, 350px);
+  margin: 22px auto;
+}
+.stats {
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #cfcbef;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (max-width: 950px) {
+  .arcade-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 0;
+  }
+  .arcade-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 8px;
+    gap: 6px;
+  }
+  .arcade-menu h2,
+  .arcade-menu p {
+    display: none;
+  }
+  .arcade-menu button {
+    margin: 0;
+    justify-content: center;
+    padding: 9px 5px;
+    font-size: 14px;
+  }
+  .arcade-nav {
+    height: 76px;
+  }
+}
+@media (max-width: 650px) {
+  .arcade {
+    padding: 0 3% 16px;
+  }
+  .arcade-nav {
+    height: 66px;
+    font-size: 12px;
+  }
+  .arcade-nav h1 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .arcade-nav h1 svg {
+    width: 21px;
+  }
+  .player {
+    max-width: 86px;
+  }
+  .arcade-menu button {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .arcade-menu .symbol {
+    width: 32px;
+    height: 32px;
+  }
+  .arcade-menu .symbol svg {
+    width: 18px;
+  }
+  .arcade-menu small {
+    font-size: 11px;
+  }
+  .console {
+    padding: 12px;
+    border-radius: 17px;
+  }
+  .console-header {
+    gap: 12px;
+    padding: 1px 0 13px;
+  }
+  .console-header h2 {
+    font-size: 17px;
+  }
+  .readout {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .readout strong {
+    font-size: 16px;
+  }
+  .screen {
+    min-height: 0;
+  }
+  .console-bottom {
+    flex-direction: column;
+    gap: 13px;
+    padding-top: 13px;
+  }
+  .console-bottom p {
+    font-size: 13px;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls .start {
+    flex: 1;
+  }
+  .overlay {
+    gap: 11px;
+  }
+  .overlay h2 {
+    font-size: 20px;
+  }
+  .arcade footer {
+    display: none;
+  }
+  .puzzle {
+    margin: 16px auto;
+  }
+  .board {
+    gap: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .arcade-nav h1 svg,
+  .readout svg {
+    display: none;
+  }
+}

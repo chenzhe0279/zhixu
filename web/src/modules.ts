@@ -1,5 +1,5 @@
 import { defineAsyncComponent, type Component } from 'vue'
-import { BookOpenText, GraduationCap } from '@lucide/vue'
+import { BookOpenText, GraduationCap, Gamepad2 } from '@lucide/vue'
 
 export type SpaceApp = {
   id: string
@@ -36,6 +36,17 @@ export const modules: SpaceApp[] = [
     accent: '#187666',
     access: 'public',
     load: () => import('./Blog.vue'),
+  },
+  {
+    id: 'arcade',
+    title: '摸鱼街机',
+    description: '星港快递、记忆翻牌与数字合成',
+    path: '/apps/arcade',
+    image: '/covers/arcade.png',
+    icon: Gamepad2,
+    accent: '#7046cf',
+    access: 'public',
+    load: () => import('./Arcade.vue'),
   },
 ]
 
