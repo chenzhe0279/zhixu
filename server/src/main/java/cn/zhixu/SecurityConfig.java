@@ -54,8 +54,8 @@ class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/index.html", "/assets/**", "/favicon.svg", "/campus.svg", "/error",
                         "/actuator/health", "/api/csrf", "/api/login").permitAll()
-                .requestMatchers(HttpMethod.GET, "/space.svg", "/covers/**", "/campus", "/campus/", "/blog", "/blog/**", "/apps/**",
-                        "/api/session", "/api/blog/posts", "/api/blog/posts/{id}", "/api/blog/profile", "/api/blog/catalog").permitAll()
+                .requestMatchers(HttpMethod.GET, "/space.svg", "/covers/**", "/quotes/*.webp", "/campus", "/campus/", "/blog", "/blog/**", "/apps/**",
+                        "/api/session", "/api/quotes/daily", "/api/fortune/*", "/api/blog/posts", "/api/blog/posts/{id}", "/api/blog/profile", "/api/blog/catalog").permitAll()
                 .requestMatchers("/api/blog/admin/**").access((principal, req) ->
                         new AuthorizationDecision(blogAccess.isOwner(principal.get())))
                 .requestMatchers("/api/blog/**").denyAll()

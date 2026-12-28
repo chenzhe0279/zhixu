@@ -26,7 +26,7 @@ test('飞船操控、暂停续玩与手机布局', async ({ page }) => {
   await page.evaluate(() => window.dispatchEvent(new Event('blur')))
   await expect(page.getByText('已暂停')).toBeVisible()
   await page.getByRole('link', { name: '应用中心' }).click()
-  await expect(page.locator('.app-tile')).toHaveCount(4)
+  await expect(page.locator('.app-tile')).toHaveCount(6)
 })
 
 test('记忆翻牌完成后在本机保留最高分', async ({ page }) => {

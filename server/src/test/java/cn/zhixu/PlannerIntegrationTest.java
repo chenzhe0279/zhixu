@@ -66,13 +66,13 @@ class PlannerIntegrationTest {
             mvc.perform(put(path+"/checks/"+date).with(admin).with(csrf()).contentType(APPLICATION_JSON)
                     .content(checked)).andExpect(status().isBadRequest());
         }
-        mvc.perform(get(URL).with(admin)).andExpect(jsonPath("$.habits[0].streak").value(3));
+        mvc.perform(get(URL).with(admin)).andExpect(jsonPath("$.habits[?(@.id == " + id + ")].streak").value(3));
         mvc.perform(put(path+"/checks/"+today).with(admin).with(csrf()).contentType(APPLICATION_JSON)
                 .content("{\"done\":false}")).andExpect(status().isNoContent());
         mvc.perform(put(path+"/archive").with(admin).with(csrf()).contentType(APPLICATION_JSON)
                 .content(checked)).andExpect(status().isNoContent());
         mvc.perform(get(URL+"?year="+start.getYear()).with(admin))
-                .andExpect(jsonPath("$.checks[0].day").value(start.toString()))
-                .andExpect(jsonPath("$.habits[0].archivedOn").value(today.toString()));
+                .andExpect(jsonPath("$.checks[?(@.habitId == " + id + ")].day").value(org.hamcrest.Matchers.hasItem(start.toString())))
+                .andExpect(jsonPath("$.habits[?(@.id == " + id + ")].archivedOn").value(today.toString()));
     }
 }
