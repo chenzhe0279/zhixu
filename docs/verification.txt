@@ -1,0 +1,17 @@
+ZhiXu 1.0.0 | Local validation | 2026-12-15
+SHA256 (zhixu-1.0.0.jar) = 1FDFB99BA2FF75E09CF58CFE3966F7F8A3963752392C81686397D5B2638FC678
+
+Java 21 / Spring Boot 3.5.14 / MySQL 8.0.46 / Redis 8.2.3
+npm run build: PASS
+npm audit: 0 known vulnerabilities reported
+Redis interruption: same overview via SQL, cache resumed after restart
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.67 s -- in cn.zhixu.AccessIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.605 s -- in cn.zhixu.RegistrarConcurrencyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.579 s -- in cn.zhixu.RegistrarIntegrationTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ok 1 e2e\smoke.spec.ts:21:1 › 工作台、七个入口和窄屏导航 (3.0s)
+  ok 2 e2e\smoke.spec.ts:58:1 › 新增、检索、档案查看与删除，统计更新 (1.6s)
+  ok 3 e2e\smoke.spec.ts:86:1 › 建班、导入、建课、批量选课、登分与档案联动 (2.6s)
+  3 passed (8.2s)

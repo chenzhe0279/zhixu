@@ -1,0 +1,620 @@
+.home {
+  --gap: 20px;
+  gap: var(--gap);
+}
+.welcome {
+  border-radius: 17px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #e6f0ff, #d8ebff 55%, #c1e2ff);
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+}
+.welcome:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/campus.svg') right bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 32%, #000 62%);
+}
+.welcome-text {
+  padding: 24px 30px;
+  max-width: 100%;
+}
+.welcome h1 {
+  font-weight: 680;
+  letter-spacing: 0.02em;
+  font-size: 25px;
+  color: #152e57;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.welcome p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #506989;
+  margin-top: 9px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.welcome i {
+  width: 1px;
+  background: #98b2d9;
+  height: 12px;
+  margin: 0 5px;
+}
+.welcome .actions {
+  margin-top: 21px;
+}
+.welcome .btn {
+  border-color: #fff;
+  color: #335381;
+  font-size: 13px;
+  height: 35px;
+}
+.welcome .btn.primary {
+  color: #fff;
+  border-color: var(--primary);
+}
+.metrics,
+.graphs {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.metric {
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 19px 22px;
+  position: relative;
+}
+.metric:hover {
+  border-color: #c1d4fd;
+  box-shadow: 0 4px 10px #1d52930b;
+}
+.metric span,
+.metric small,
+.metric strong {
+  display: block;
+}
+.metric span {
+  font-size: 14px;
+  color: #53637b;
+  font-weight: 500;
+}
+.metric small {
+  font-size: 12px;
+  color: #6c7b92;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.metric strong {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  font-weight: 660;
+  margin-top: 5px;
+  line-height: 1.22;
+  color: #172740;
+}
+.stat-symbol {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.stat-symbol.blue {
+  background: #eaf1ff;
+  color: #326dee;
+}
+.stat-symbol.mint {
+  background: #e0f8f3;
+  color: #10a68c;
+}
+.stat-symbol.purple {
+  background: #f0ebff;
+  color: #8667e7;
+}
+.stat-symbol.orange {
+  background: #fff2de;
+  color: #ed9329;
+}
+.graphs {
+  grid-template-columns: minmax(0, 1.52fr) minmax(375px, 1fr);
+}
+.graphs article {
+  padding: 21px 23px;
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-heading h2 {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.card-heading select {
+  height: 32px;
+  border-color: #e2e8f1;
+  padding: 0 9px;
+  font-size: 12px;
+  color: #47586f;
+}
+.switch {
+  display: flex;
+  background: #f2f5fa;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 1px;
+}
+.switch button {
+  font-size: 12px;
+  height: 26px;
+  width: 47px;
+  color: #65758a;
+  border-radius: 6px;
+}
+.switch button[aria-pressed='true'] {
+  background: white;
+  color: #265edf;
+  box-shadow: 0 1px 4px #1c41741c;
+  font-weight: 600;
+}
+.structure {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.composition {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 6%;
+  flex: 1;
+  padding: 16px 0 4px;
+}
+.donut {
+  position: relative;
+  width: 48%;
+  max-width: 220px;
+  flex: none;
+}
+.donut svg {
+  width: 100%;
+  overflow: visible;
+}
+.donut circle {
+  transition: stroke-width 0.16s;
+}
+.donut > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.donut strong {
+  font-size: clamp(20px, 6.6cqw, 27px);
+  color: #182943;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.donut span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  text-align: center;
+  max-width: 60%;
+}
+.legend-list {
+  padding: 0;
+  display: grid;
+  gap: 11px;
+  list-style: none;
+  flex: 1;
+  min-width: 0;
+}
+.legend-list li,
+.line-legend,
+.line-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #566981;
+  font-size: 13px;
+}
+.legend-list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.legend-list li b {
+  margin-left: auto;
+  color: var(--text);
+  font-weight: 600;
+}
+.legend-list i,
+.line-legend i {
+  height: 9px;
+  width: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.line-legend {
+  margin: 19px 0 17px;
+  gap: 20px;
+}
+.line-legend span,
+.line-legend small {
+  font-size: 12px;
+  color: #64748c;
+}
+.line-legend small {
+  margin-left: auto;
+}
+.line-legend i {
+  border-radius: 50%;
+}
+.plot {
+  position: relative;
+  margin: 23px 22px 29px 38px;
+  height: 165px;
+  color: #78879c;
+  font-size: 11px;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gridline {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  border-top: 1px dashed #e5ebf3;
+}
+.gridline span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+.plot button {
+  position: absolute;
+  height: 100%;
+  width: 11%;
+  transform: translateX(-50%);
+  top: 0;
+  cursor: crosshair;
+}
+.plot button span {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.plot button i {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 2px solid;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.plot button i.hi {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 4px #4376f31f;
+}
+.plot-tip {
+  position: absolute;
+  top: -12px;
+  background: #152d50ed;
+  color: white;
+  border-radius: 9px;
+  pointer-events: none;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.85;
+  white-space: nowrap;
+  z-index: 2;
+}
+.latest {
+  overflow: hidden;
+}
+@media (max-width: 740px) {
+  .latest :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(6)) {
+    display: none;
+  }
+  .latest table {
+    table-layout: fixed;
+  }
+  .latest :is(th, td):nth-child(1) {
+    width: 37%;
+  }
+  .latest :is(th, td):nth-child(2) {
+    width: 36%;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .latest :is(th, td):nth-child(5) {
+    width: 27%;
+  }
+  .latest .student-link {
+    gap: 6px;
+    white-space: normal;
+    text-align: left;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .latest .student-link span {
+    width: 25px;
+    height: 25px;
+    flex: none;
+  }
+}
+@media (max-width: 380px) {
+  .latest .student-link span {
+    display: none;
+  }
+}
+.latest .card-heading {
+  padding: 21px 24px 18px;
+}
+.latest .link {
+  font-size: 13px;
+}
+.latest th,
+.latest td {
+  padding: 11px 24px;
+}
+.latest tbody tr {
+  cursor: pointer;
+}
+.student-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 550;
+  color: var(--text);
+}
+.student-link span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+@media (min-width: 1550px) {
+  .welcome {
+    min-height: 198px;
+  }
+  .plot {
+    height: 205px;
+  }
+}
+@media (max-width: 1210px) {
+  .home {
+    --gap: 16px;
+  }
+  .graphs {
+    grid-template-columns: minmax(0, 1.25fr) minmax(330px, 1fr);
+  }
+  .graphs article {
+    padding: 18px;
+  }
+  .metric {
+    padding: 17px;
+  }
+  .stat-symbol {
+    width: 38px;
+    height: 38px;
+    right: 14px;
+    top: 16px;
+  }
+  .metric strong {
+    font-size: 26px;
+  }
+  .legend-list li {
+    font-size: 12px;
+  }
+  .composition {
+    gap: 4%;
+  }
+  .welcome-text {
+    padding: 22px 24px;
+  }
+  .welcome:before {
+    background-position: right -40px bottom;
+  }
+}
+@media (max-width: 1100px) {
+  .metric small {
+    font-size: 11px;
+  }
+  .stat-symbol {
+    width: 33px;
+    height: 33px;
+    top: 12px;
+    right: 12px;
+    border-radius: 10px;
+  }
+  .stat-symbol svg {
+    width: 19px;
+  }
+  .plot {
+    font-size: 10px;
+    margin-right: 13px;
+    margin-left: 31px;
+  }
+  .welcome:before {
+    background-size: auto 92%;
+  }
+  .composition {
+    gap: 2%;
+  }
+  .graphs article {
+    padding: 16px;
+  }
+  .legend-list {
+    gap: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .graphs {
+    grid-template-columns: 1fr;
+  }
+  .composition {
+    gap: 9%;
+    justify-content: center;
+  }
+  .donut {
+    width: 41%;
+    max-width: 190px;
+  }
+  .legend-list {
+    max-width: 215px;
+  }
+  .welcome:before {
+    background-position: right -90px bottom;
+    mask-image: linear-gradient(90deg, transparent 38%, #000 76%);
+  }
+  .metric {
+    padding: 15px 12px;
+  }
+  .metric strong {
+    font-size: 24px;
+  }
+  .metric span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home {
+    --gap: 12px;
+  }
+  .welcome-text {
+    padding: 18px;
+  }
+  .welcome h1 {
+    font-size: 21px;
+  }
+  .welcome p {
+    font-size: 12px;
+    max-width: 215px;
+    gap: 4px;
+  }
+  .welcome .btn {
+    font-size: 12px;
+    gap: 6px;
+    padding: 0 10px;
+    height: 33px;
+  }
+  .welcome p i {
+    display: block;
+    width: 100%;
+    height: 0;
+  }
+  .welcome p svg {
+    display: none;
+  }
+  .welcome:before {
+    background-size: auto 77%;
+    background-position: right -89px bottom;
+    mask-image: linear-gradient(90deg, transparent 41%, #000 74%);
+  }
+  .welcome {
+    min-height: 150px;
+  }
+  .welcome .actions {
+    margin-top: 15px;
+  }
+  .metric {
+    padding: 14px 16px;
+  }
+  .composition {
+    gap: 6%;
+  }
+  .latest .card-heading {
+    padding: 17px;
+  }
+  .latest td,
+  .latest th {
+    padding: 10px 14px;
+  }
+  .plot button:nth-of-type(even) span {
+    display: none;
+  }
+  .plot-tip {
+    left: 20% !important;
+  }
+  .card-heading h2 {
+    font-size: 16px;
+  }
+  .card-heading select {
+    max-width: 65%;
+  }
+  .line-legend {
+    gap: 10px;
+  }
+  .line-legend small,
+  .line-legend span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 405px) {
+  .welcome-text {
+    padding: 15px;
+  }
+  .welcome:before {
+    background-position: right -91px bottom;
+    background-size: auto 70%;
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric strong {
+    font-size: 22px;
+  }
+  .stat-symbol {
+    width: 29px;
+    height: 29px;
+  }
+  .composition {
+    gap: 3%;
+  }
+  .donut {
+    width: 43%;
+  }
+  .card-heading select {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  .line-legend small {
+    display: none;
+  }
+}

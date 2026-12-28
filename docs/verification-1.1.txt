@@ -1,0 +1,20 @@
+知序空间 1.1.0 本机验收
+Java 21 / Spring Boot 3.5.14 / MySQL 8.0.46 / Redis 8.2.3 / Vue 3
+SHA256 (zhixu-1.1.0.jar) = 860189023AA4523C5FC13C38B984B68387249D5408D9532962F5495920071924
+
+前端类型检查及生产构建通过。Flyway V1、V2 均成功。
+升级前与验收后均有 1237 名学生、32 个班级、72 门课程、8856 条选课记录及 1 个账号。
+演示博客保留 7 篇已发布文章。临时测试记录已清理。
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.98 s -- in cn.zhixu.AccessIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.095 s -- in cn.zhixu.BlogIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.554 s -- in cn.zhixu.RegistrarConcurrencyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.540 s -- in cn.zhixu.RegistrarIntegrationTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ok 1 e2e\smoke.spec.ts:21:1 › 工作台、七个入口和窄屏导航 (4.1s)
+  ok 2 e2e\smoke.spec.ts:58:1 › 新增、检索、档案查看与删除，统计更新 (1.4s)
+  ok 3 e2e\smoke.spec.ts:86:1 › 建班、导入、建课、批量选课、登分与档案联动 (3.1s)
+  ok 4 e2e\space.spec.ts:12:1 › 统一入口、访客阅读、筛选、归档和教务入口 (2.6s)
+  ok 5 e2e\space.spec.ts:59:1 › 同一会话切换系统，独立访客核对草稿、发布、更新和撤回 (3.4s)
+  5 passed (16.0s)

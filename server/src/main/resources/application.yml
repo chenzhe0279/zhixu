@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: zhixu
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:zhixu}?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8&rewriteBatchedStatements=true&sslMode=${DB_SSL:PREFERRED}&allowPublicKeyRetrieval=${DB_ALLOW_KEY:false}
+    username: ${DB_USER:zhixu}
+    password: ${DB_PASS}
+    hikari:
+      maximum-pool-size: 12
+      connection-timeout: 5000
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+    time-zone: Asia/Shanghai
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASS}
+      connect-timeout: 600ms
+      timeout: 600ms
+      repositories:
+        enabled: false
+  servlet:
+    multipart:
+      enabled: false
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:18086}
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        name: ZXSESSION
+        http-only: true
+        same-site: strict
+        secure: ${SECURE_COOKIE:true}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    redis:
+      enabled: false
+zhixu:
+  demo: ${DEMO_DATA:false}
+  bootstrap-password: ${ADMIN_PASSWORD:}

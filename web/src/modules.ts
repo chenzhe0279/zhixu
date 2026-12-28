@@ -1,0 +1,45 @@
+import { defineAsyncComponent, type Component } from 'vue'
+import { BookOpenText, GraduationCap } from '@lucide/vue'
+
+export type SpaceApp = {
+  id: string
+  title: string
+  description: string
+  path: string
+  image: string
+  icon: Component
+  accent: string
+  access: 'login' | 'public'
+  load?: () => Promise<{ default: Component }>
+}
+
+// Only trusted, build-time entries are accepted. Register new internal modules under /apps/<id>.
+export const modules: SpaceApp[] = [
+  {
+    id: 'campus',
+    title: '学生管理系统',
+    description: '管理学籍、班级、课程与成绩',
+    path: '/campus',
+    image: '/covers/campus.svg',
+    icon: GraduationCap,
+    accent: '#3169e8',
+    access: 'login',
+    load: () => import('./App.vue'),
+  },
+  {
+    id: 'blog',
+    title: '个人博客',
+    description: '阅读随笔、技术笔记与生活记录',
+    path: '/blog',
+    image: '/covers/ridge.svg',
+    icon: BookOpenText,
+    accent: '#187666',
+    access: 'public',
+    load: () => import('./Blog.vue'),
+  },
+]
+
+export function resolveApp(path: string) {
+  const entry = modules.find((item) => item.load && (path === item.path || path.startsWith(item.path + '/')))
+  return entry?.load ? defineAsyncComponent(entry.load) : defineAsyncComponent(() => import('./Portal.vue'))
+}
