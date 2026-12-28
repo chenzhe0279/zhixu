@@ -1,0 +1,30 @@
+知序空间 1.4.0 本机验收
+Java 21 / Spring Boot 3.5.14 / MySQL 8.0.46 / Redis 8.2.3 / Vue 3
+SHA256 (zhixu-1.4.0.jar) = DE8C8EC5EEDC4895C165B6F8BBFD67DAEBDC62B035AD68A5875B72B9C9DD7764
+
+前端类型检查与构建通过，Flyway V5 待办与打卡迁移成功。独立测试库通过手机端新增事项、打卡、刷新、撤销、归档与恢复验证。
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.97 s -- in cn.zhixu.AccessIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.827 s -- in cn.zhixu.ArcadeIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.733 s -- in cn.zhixu.BlogIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.547 s -- in cn.zhixu.PlannerIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.451 s -- in cn.zhixu.RegistrarConcurrencyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.615 s -- in cn.zhixu.RegistrarIntegrationTest
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ok  1 e2e\arcade.spec.ts:9:1 › 飞船操控、暂停续玩与手机布局 (5.6s)
+  ok  2 e2e\arcade.spec.ts:32:1 › 记忆翻牌完成后在本机保留最高分 (1.6s)
+  ok  3 e2e\arcade.spec.ts:53:1 › 数字合成单次移动只合并一次，支持滑动与键盘 (642ms)
+  ok  4 e2e\games.spec.ts:14:1 › 贪吃蛇吃到樱桃、暂停与碰壁结算 (2.5s)
+  ok  5 e2e\games.spec.ts:23:1 › 扫雷首格安全、插旗、踩雷，手机触控 (444ms)
+  ok  6 e2e\games.spec.ts:50:1 › 叠高塔放置方块，暂停和重开 (882ms)
+  ok  7 e2e\games.spec.ts:61:1 › 打砖块撞击与积分 (2.3s)
+  ok  8 e2e\games.spec.ts:67:1 › 落块消行旋转、直落与计分 (474ms)
+  ok  9 e2e\planner.spec.ts:12:1 › 个人待办新增、搜索、完成与删除 (1.4s)
+  ok 10 e2e\planner.spec.ts:35:1 › 闰年热力图、跨年查看、补打、撤销及手机布局 (934ms)
+  ok 11 e2e\smoke.spec.ts:21:1 › 工作台、七个入口和窄屏导航 (2.0s)
+  ok 12 e2e\smoke.spec.ts:58:1 › 新增、检索、档案查看与删除，统计更新 (1.5s)
+  ok 13 e2e\smoke.spec.ts:86:1 › 建班、导入、建课、批量选课、登分与档案联动 (3.0s)
+  ok 14 e2e\space.spec.ts:12:1 › 统一入口、访客阅读、筛选、归档和教务入口 (2.3s)
+  ok 15 e2e\space.spec.ts:59:1 › 同一会话切换系统，独立访客核对草稿、发布、更新和撤回 (3.7s)
+  15 passed (30.2s)

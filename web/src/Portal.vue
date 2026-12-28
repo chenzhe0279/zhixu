@@ -361,7 +361,7 @@ kbd {
 }
 .app-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .app-tile {
@@ -501,7 +501,7 @@ kbd {
     display: none;
   }
 }
-@media (min-width: 741px) and (max-width: 920px) {
+@media (min-width: 741px) and (max-width: 1120px) {
   .app-grid:not(.rows) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -19,7 +19,7 @@ class ArcadeController {
         this.jdbc = jdbc;
     }
 
-    enum Game { orbit, memory, merge }
+    enum Game { orbit, memory, merge, snake, mines, stack, breakout, blocks }
 
     record Result(@NotNull Game game, @NotNull @Min(1) @Max(10000000) Integer score) {}
 

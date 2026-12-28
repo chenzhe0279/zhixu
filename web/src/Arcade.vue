@@ -6,6 +6,11 @@ import {
   Rocket,
   Brain,
   Blocks,
+  Worm,
+  Bomb,
+  Layers,
+  Grid2x2,
+  BrickWall,
   Trophy,
   Play,
   Pause,
@@ -20,9 +25,14 @@ import SignInBox from './SignInBox.vue'
 import OrbitGame from './OrbitGame.vue'
 import MemoryGame from './MemoryGame.vue'
 import MergeGame from './MergeGame.vue'
+import SnakeGame from './SnakeGame.vue'
+import MinesGame from './MinesGame.vue'
+import StackGame from './StackGame.vue'
+import BreakoutGame from './BreakoutGame.vue'
+import BlocksGame from './BlocksGame.vue'
 import './arcade.css'
 
-type Game = 'orbit' | 'memory' | 'merge'
+type Game = 'orbit' | 'memory' | 'merge' | 'snake' | 'mines' | 'stack' | 'breakout' | 'blocks'
 type Scores = Partial<Record<Game, number>>
 type Stage = 'ready' | 'playing' | 'paused' | 'finished'
 const games: { id: Game; name: string; info: string; icon: Component; view: Component; color: string }[] = [
@@ -49,6 +59,46 @@ const games: { id: Game; name: string; info: string; icon: Component; view: Comp
     icon: Blocks,
     view: MergeGame,
     color: '#65ead6',
+  },
+  {
+    id: 'snake',
+    name: '贪吃蛇',
+    info: '用方向键或滑动转向，吃樱桃得 10 分。避开墙壁和自己的身体。',
+    icon: Worm,
+    view: SnakeGame,
+    color: '#9ef479',
+  },
+  {
+    id: 'mines',
+    name: '扫雷',
+    info: '首格安全。数字表示周围的雷数，右键或插旗模式标记地雷。',
+    icon: Bomb,
+    view: MinesGame,
+    color: '#ff9a81',
+  },
+  {
+    id: 'stack',
+    name: '叠高塔',
+    info: '点击画面或按回车落下方块，重叠部分会保留，精准对齐可得额外分数。',
+    icon: Layers,
+    view: StackGame,
+    color: '#ffd875',
+  },
+  {
+    id: 'breakout',
+    name: '打砖块',
+    info: '移动挡板反弹小球，消除全部砖块。方向键、鼠标或触屏均可操作。',
+    icon: BrickWall,
+    view: BreakoutGame,
+    color: '#72c5ff',
+  },
+  {
+    id: 'blocks',
+    name: '落块消行',
+    info: '左右移动，上键旋转，下键加速。按回车直落，填满一行即可消除。',
+    icon: Grid2x2,
+    view: BlocksGame,
+    color: '#dd98fa',
   },
 ]
 const current = ref<Game>('orbit')
@@ -135,6 +185,14 @@ function toggle() {
 function key(e: KeyboardEvent) {
   if (login.value || saving.value || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
   if (e.key === 'Escape') pause()
+  if (
+    e.code === 'Space' &&
+    playing.value &&
+    (current.value === 'mines' || current.value === 'memory') &&
+    e.target instanceof HTMLButtonElement &&
+    e.target.closest('.screen')
+  )
+    return
   if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement && e.target.matches(':focus-visible'))) {
     e.preventDefault()
     toggle()

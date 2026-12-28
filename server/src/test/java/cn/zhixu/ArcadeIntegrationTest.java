@@ -37,6 +37,19 @@ class ArcadeIntegrationTest {
     }
 
     @Test
+    void allGamesStoreIndependentScores() throws Exception {
+        var player = user("admin").roles("ADMIN");
+        int score = 10;
+        for (String game : new String[]{"orbit", "memory", "merge", "snake", "mines", "stack", "breakout", "blocks"}) {
+            mvc.perform(put(URL).with(player).with(csrf()).contentType(APPLICATION_JSON)
+                    .content("{\"game\":\"" + game + "\",\"score\":" + score + "}"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$." + game).value(score++));
+        }
+        mvc.perform(get(URL).with(player)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.orbit").value(10)).andExpect(jsonPath("$.blocks").value(17));
+    }
+
+    @Test
     void requireLoginCsrfAndValidScore() throws Exception {
         mvc.perform(get(URL)).andExpect(status().isUnauthorized());
         mvc.perform(put(URL).with(user("admin").roles("ADMIN"))).andExpect(status().isForbidden());

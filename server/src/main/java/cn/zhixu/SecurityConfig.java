@@ -60,6 +60,7 @@ class SecurityConfig {
                         new AuthorizationDecision(blogAccess.isOwner(principal.get())))
                 .requestMatchers("/api/blog/**").denyAll()
                 .requestMatchers("/api/accounts/**", "/api/audit/**").hasRole("ADMIN")
+                .requestMatchers("/api/planner/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                 .requestMatchers(HttpMethod.PUT, "/api/password", "/api/arcade/best").authenticated()
                 .requestMatchers("/api/enrollments/**").hasAnyRole("ADMIN","STAFF")
