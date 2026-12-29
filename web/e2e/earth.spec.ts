@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test'
+
+test('地球Online 游客创建角色、推进人生、回忆与存档', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.app-tile[href="/apps/earth"]').click()
+  await page.getByLabel('角色名称').fill('林小川')
+  await page.getByRole('button', { name: /山谷村落/ }).click()
+  await page.getByRole('button', { name: /想象力/ }).click()
+  if (process.env.ZX_CAPTURE) await page.screenshot({ path: '../.local/earth.png', fullPage: true })
+  await page.getByRole('button', { name: '开始人生' }).click()
+  await expect(page.locator('.age')).toContainText('0 岁')
+  await page.locator('.choices button').first().click()
+  await expect(page.locator('.age')).toContainText('5 岁')
+  await page.reload()
+  await expect(page.locator('.age')).toContainText('5 岁')
+  await page.locator('.choices button').first().click()
+  await expect(page.locator('.event p')).toContainText('小满')
+  await page.getByText('全部', { exact: true }).click()
+  await expect(page.locator('.memory-row')).toHaveCount(2)
+  await page.getByLabel('关闭', { exact: true }).click()
+  if (process.env.ZX_CAPTURE) await page.screenshot({ path: '../.local/earth-play.png', fullPage: true })
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true)
+  if (process.env.ZX_CAPTURE) await page.screenshot({ path: '../.local/earth-mobile.png', fullPage: true })
+  for (let i = 2; i < 21; i++) {
+    await expect(page.locator('.event-head span')).toHaveText(i + 1 + ' / 21')
+    await page.locator('.choices button:enabled').first().click()
+  }
+  await expect(page.locator('.ending h1')).toBeVisible()
+  await page.getByRole('button', { name: '开启新人生' }).click()
+  await page.getByRole('button', { name: '创建新角色' }).click()
+  await page.getByRole('button', { name: '存档' }).click()
+  await page.locator('.save-row').first().click()
+  await expect(page.locator('.ending h1')).toBeVisible()
+})

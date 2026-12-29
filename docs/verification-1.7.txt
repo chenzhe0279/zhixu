@@ -1,0 +1,37 @@
+知序空间 1.7.0 本机验收
+Java 21 / Spring Boot 3.5.14 / MySQL 8.0.46 / Redis 8.2.3 / Vue 3
+SHA256 (zhixu-1.7.0.jar) = 3FA6D17C09FC6F9BBC71AACF1D8E840786167641C3B79438E19F4C0784EB7B0C
+
+前端类型检查与构建通过，Flyway V8 人生 RPG 迁移成功。独立测试库已验证创建角色、新手路线、经验结算、每周复盘、任务编辑和待办同步。
+
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.54 s -- in cn.zhixu.AccessIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.146 s -- in cn.zhixu.ArcadeIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.603 s -- in cn.zhixu.BlogIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in cn.zhixu.DailyQuoteIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in cn.zhixu.FortuneIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.268 s -- in cn.zhixu.LifeRpgIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in cn.zhixu.PlannerIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s -- in cn.zhixu.RegistrarConcurrencyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.359 s -- in cn.zhixu.RegistrarIntegrationTest
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+  ok  1 e2e\arcade.spec.ts:9:1 › 飞船操控、暂停续玩与手机布局 (5.2s)
+  ok  2 e2e\arcade.spec.ts:32:1 › 记忆翻牌完成后在本机保留最高分 (2.2s)
+  ok  3 e2e\arcade.spec.ts:53:1 › 数字合成单次移动只合并一次，支持滑动与键盘 (1.4s)
+  ok  4 e2e\fortune.spec.ts:3:1 › 游客选择星座、抽牌、查看占比并恢复历史记录 (2.8s)
+  ok  5 e2e\games.spec.ts:14:1 › 贪吃蛇吃到樱桃、暂停与碰壁结算 (3.0s)
+  ok  6 e2e\games.spec.ts:23:1 › 扫雷首格安全、插旗、踩雷，手机触控 (862ms)
+  ok  7 e2e\games.spec.ts:50:1 › 叠高塔放置方块，暂停和重开 (2.5s)
+  ok  8 e2e\games.spec.ts:61:1 › 打砖块撞击与积分 (4.0s)
+  ok  9 e2e\games.spec.ts:67:1 › 落块消行旋转、直落与计分 (1.1s)
+  ok 10 e2e\planner.spec.ts:12:1 › 个人待办新增、搜索、完成与删除 (2.5s)
+  ok 11 e2e\planner.spec.ts:35:1 › 闰年热力图、跨年查看、补打、撤销及手机布局 (1.6s)
+  ok 12 e2e\quotes.spec.ts:4:1 › 每日语录切换五种画风、导出、回看和刷新 (4.2s)
+  ok 13 e2e\rpg.spec.ts:3:1 › 人生 RPG 登录保护与角色看板 (951ms)
+  ok 14 e2e\rpg.spec.ts:11:1 › 角色成长、任务四象限、打卡、周复盘和手机布局 (1.3s)
+  ok 15 e2e\smoke.spec.ts:21:1 › 工作台、七个入口和窄屏导航 (4.5s)
+  ok 16 e2e\smoke.spec.ts:58:1 › 新增、检索、档案查看与删除，统计更新 (2.8s)
+  ok 17 e2e\smoke.spec.ts:86:1 › 建班、导入、建课、批量选课、登分与档案联动 (5.0s)
+  ok 18 e2e\space.spec.ts:12:1 › 统一入口、访客阅读、筛选、归档和教务入口 (7.5s)
+  ok 19 e2e\space.spec.ts:59:1 › 同一会话切换系统，独立访客核对草稿、发布、更新和撤回 (7.6s)
+  19 passed (1.0m)

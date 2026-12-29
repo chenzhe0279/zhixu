@@ -38,8 +38,11 @@ class PlannerIntegrationTest {
                 .andExpect(status().isForbidden());
         mvc.perform(post(URL+"/tasks").with(viewer).with(csrf()).contentType(APPLICATION_JSON).content(body))
                 .andExpect(status().isOk());
-        long id = db.sql().queryForObject("SELECT id FROM planner_tasks WHERE title='作业'",Long.class);
-        mvc.perform(get(URL).with(admin)).andExpect(jsonPath("$.tasks").isEmpty());
+        long id = db.sql().queryForObject("""
+                SELECT t.id FROM planner_tasks t JOIN accounts a ON t.account_id=a.id
+                WHERE a.username='planner_user' AND t.title='作业'
+                """,Long.class);
+        mvc.perform(get(URL).with(admin)).andExpect(jsonPath("$.tasks[?(@.id == " + id + ")]").isEmpty());
         mvc.perform(delete(URL+"/tasks/"+id+"?version=0").with(admin).with(csrf())).andExpect(status().isNotFound());
         mvc.perform(get(URL).with(viewer)).andExpect(jsonPath("$.tasks[0].title").value("作业"));
         var path = URL+"/tasks/"+id;

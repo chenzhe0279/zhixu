@@ -1,5 +1,5 @@
 import { defineAsyncComponent, type Component } from 'vue'
-import { BookOpenText, GraduationCap, Gamepad2, ListChecks, Sparkles, Sun } from '@lucide/vue'
+import { BookOpenText, GraduationCap, Gamepad2, ListChecks, Sparkles, Sun, Swords, Earth } from '@lucide/vue'
 
 export type SpaceApp = {
   id: string
@@ -80,6 +80,28 @@ export const modules: SpaceApp[] = [
     accent: '#bd6623',
     access: 'public',
     load: () => import('./DailyQuote.vue'),
+  },
+  {
+    id: 'rpg',
+    title: '人生 RPG',
+    description: '角色成长、目标关卡与每周复盘',
+    path: '/apps/rpg',
+    image: '/covers/rpg.webp',
+    icon: Swords,
+    accent: '#277b62',
+    access: 'login',
+    load: () => import('./LifeRpg.vue'),
+  },
+  {
+    id: 'earth',
+    title: '地球Online',
+    description: '从出生到晚年的模拟人生',
+    path: '/apps/earth',
+    image: '/covers/earth.webp',
+    icon: Earth,
+    accent: '#2275c0',
+    access: 'public',
+    load: () => import('./EarthOnline.vue'),
   },
 ]
 
