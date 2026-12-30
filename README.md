@@ -1,12 +1,14 @@
-# 知序空间 1.8
+# 知序空间 1.10
 
-知序空间把学生管理、个人博客、网页游戏、待办打卡、星座塔罗、每日语录、人生 RPG 和地球Online 放在同一个应用中心。前端用 Vue 3 和 TypeScript，后端用 Spring Boot、MySQL 和 Redis。构建完成后，一个 JAR 就能提供网页和 API。
+知序空间把学生管理、个人博客、网页游戏、待办打卡、星座塔罗、每日语录、人生 RPG、地球Online 和算法练习场放在同一个应用中心。前端用 Vue 3 和 TypeScript，后端用 Spring Boot、MySQL 和 Redis。构建完成后，一个 JAR 就能提供网页和 API。
+
+1.10 版的[算法练习场](#算法练习场)支持 Python、Java、JavaScript 和 TypeScript。启动项目后，访客也能直接[打开题库](http://127.0.0.1:18086/apps/practice)练习。第一次使用可以从[第一题的双语言示例](#用-python-和-java-练习第一题)开始。
 
 想体验游戏，可以直接打开 [地球Online](http://127.0.0.1:18086/apps/earth)。想管理自己的目标和习惯，登录后进入 [人生 RPG](http://127.0.0.1:18086/apps/rpg)。两个系统共用知序空间的账号，分别保存模拟人生和个人成长记录。
 
-![知序空间应用中心，展示八个应用入口](docs/portal.png)
+![知序空间应用中心，展示九个应用入口](docs/portal.png)
 
-[快速启动](#快速启动) · [功能与权限](#功能与权限) · [教务操作示例](#教务操作示例) · [人生 RPG](#人生-rpg) · [地球Online](#地球online) · [开发与测试](#开发与测试) · [接口与数据](#接口与数据) · [部署配置](#部署配置) · [常见问题](#常见问题)
+[快速启动](#快速启动) · [功能与权限](#功能与权限) · [教务操作示例](#教务操作示例) · [人生 RPG](#人生-rpg) · [地球Online](#地球online) · [算法练习场](#算法练习场) · [开发与测试](#开发与测试) · [接口与数据](#接口与数据) · [部署配置](#部署配置) · [常见问题](#常见问题)
 
 ## 快速启动
 
@@ -71,6 +73,7 @@ $tools = @{
 | 每日一笺 | [`/apps/quotes`](http://127.0.0.1:18086/apps/quotes) | 访客或登录用户 | 每日励志语录、五种画风、海报下载 |
 | 人生 RPG | [`/apps/rpg`](http://127.0.0.1:18086/apps/rpg) | 所有已登录账号 | 角色成长、目标关卡、四象限任务、习惯与周复盘 |
 | 地球Online | [`/apps/earth`](http://127.0.0.1:18086/apps/earth) | 访客或登录用户 | 单人模拟人生、剧情选择、多结局、存档 |
+| 算法练习场 | [`/apps/practice`](http://127.0.0.1:18086/apps/practice) | 访客或登录用户 | 编程题、运行与提交、提示、题解、笔记 |
 
 ### 教务角色
 
@@ -198,6 +201,68 @@ $tools = @{
 | 地球Online 登录进度 | MySQL，按账号隔离 | 登录同一账号，打开「存档」 |
 | 游客街机最高分、塔罗抽牌记录和语录风格 | 当前浏览器的本地存储 | 使用原浏览器和原站点地址 |
 
+## 算法练习场
+
+打开 [算法练习场](http://127.0.0.1:18086/apps/practice)，从「题库」按专题、难度、收藏和通过状态筛选。首版有 16 道题、130 个用例，涵盖数组、哈希表、双指针、栈、二分查找、动态规划、滑动窗口、排序和图搜索。
+
+1. 选择 Python、Java、JavaScript 或 TypeScript，在编辑器中填写 `solve` 并返回结果。Python 使用 `def solve(...)`，Java 保留 `public class Solution` 和题目提供的 `solve` 方法签名。每题各语言的草稿分开保存在浏览器。
+2. 点击「运行」或按 Ctrl + Enter，执行选中的样例。自定义输入按参数顺序填写 JSON 数组。例如第一题可输入 `[[5, 2, 3], 5]`，正确输出为 `[1, 2]`。
+3. 点击「提交」或按 Ctrl + Shift + Enter，执行整题测试。遇到错误时显示首个失败用例、实际输出和预期输出。Python 用 `print`，Java 用 `System.out.println`，JavaScript 和 TypeScript 用 `console.log` 查看调试信息。
+4. 需要帮助时逐条展开提示，再查看思路、复杂度和参考代码。可保存笔记、收藏题目或载入历史提交。每题保留最近 20 次提交。
+
+游客的记录保存在当前浏览器。登录后提交记录、已通过题目、笔记和收藏按账号保存。游客与账号进度独立。草稿只保存在当前浏览器。
+
+四种语言均在浏览器的 Web Worker 内执行。JavaScript 与 TypeScript 使用 QuickJS，限制为 32 MiB 内存和 1.5 秒执行时间。TypeScript 先转译为 JavaScript，提供语法诊断。Python 由 Pyodide 运行，Java 由 TeaVM Javac 编译为 WebAssembly。首次运行需加载本地运行库，Java 编译还需额外时间。Python 和 Java 的测试执行时间上限为 2.5 秒，加载和编译另有 25 秒上限。题目与测试用例随前端发布，结果用于个人练习。服务器只保存登录用户上报的记录。
+
+[练习页面](docs/practice-submit.png) · [Python 示例](docs/practice-python.png) · [Java 示例](docs/practice-java.png) · [题库](docs/practice-library.png) · [手机布局](docs/practice-mobile.png)
+
+Python 运行库从 npm 安装的 `pyodide` 包复制，执行 `npm run dev` 或 `npm run build` 前会自动准备。Java 编译器及运行库随源码存放在 `web/public/practice-runtime/teavm`。运行时无需外部判题服务。Java 支持范围以 TeaVM 的类库为准。
+
+### 用 Python 和 Java 练习第一题
+
+在题库中选择「凑成目标值」，切换到要练习的语言，把对应代码粘贴到编辑器。平台会把输入数组中的两个值依次传给 `solve`。返回两个不同位置的下标，按从小到大排列，下标从 0 开始。无解时返回空数组。
+
+**Python**
+
+```python
+def solve(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+    return []
+```
+
+**Java**
+
+```java
+import java.util.*;
+
+public class Solution {
+  public int[] solve(int[] nums, int target) {
+    Map<Integer, Integer> seen = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+      int need = target - nums[i];
+      if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+      seen.put(nums[i], i);
+    }
+    return new int[0];
+  }
+}
+```
+
+在「自定义输入」中逐条粘贴下表的 JSON，点击「运行」核对结果。两个版本都先查找差值，再记录当前下标，这样可以处理重复数字，也能避免把同一位置用两次。
+
+| 自定义输入 | 预期输出 | 检查内容 |
+| --- | --- | --- |
+| `[[5, 2, 3], 5]` | `[1, 2]` | 取值 2 和 3，返回它们的位置 |
+| `[[3, 3], 6]` | `[0, 1]` | 两个位置上的数字相同 |
+| `[[3], 6]` | `[]` | 只有一个 3，无法配对 |
+| `[[0, 8, -2], -2]` | `[0, 2]` | 包含零和负数 |
+
+点击「提交」运行这道题的全部用例。切换语言后可以重复相同的步骤，比较两种写法。
+
 ## 开发与测试
 
 ### 项目结构
@@ -231,7 +296,7 @@ npm --prefix web run build
 mvn -f server/pom.xml clean package
 ```
 
-产物位于 `server/target/zhixu-1.8.0.jar`。直接运行 JAR 时，请先按[部署配置](#部署配置)准备服务和环境变量。
+产物位于 `server/target/zhixu-1.10.0.jar`。直接运行 JAR 时，请先按[部署配置](#部署配置)准备服务和环境变量。
 
 ### 验证
 
@@ -244,7 +309,7 @@ npm.cmd --prefix web run check
 
 - 后端集成测试通过 `ZX_INTEGRATION=true` 启用，使用本机的 `zhixu_test` 数据库。普通 Maven 打包会跳过这些依赖真实服务的测试。
 - 浏览器测试要求已安装前端依赖、演示服务已启动、管理员仍使用本机初始密码。测试会操作示例数据并留下审计记录，请只在演示环境运行。
-- 1.8 本机验收通过 54 项后端测试和 20 项浏览器测试。详细用例与构建校验值见[验收记录](docs/verification-1.8.txt)。
+- 1.10 本机验收通过 56 项后端测试和 24 项浏览器测试。详细用例与构建校验值见[验收记录](docs/verification-1.10.txt)。
 
 ### 添加一个新应用
 
@@ -284,6 +349,8 @@ curl "http://127.0.0.1:18086/api/blog/posts?page=1&size=9"
 | `POST /api/earth/play` | 根据角色设定与选择序列计算剧情和属性，游客也可使用 |
 | `GET /api/earth/saves`、`POST /api/earth/saves` | 查询和创建账号存档 |
 | `GET /api/earth/saves/{id}`、`PUT /api/earth/saves/{id}` | 读取存档或追加一次选择 |
+| `GET /api/practice`、`PUT /api/practice/{id}` | 读取练习进度，更新收藏和笔记 |
+| `GET /api/practice/{id}/submissions`、`POST /api/practice/{id}/submissions` | 查看和保存个人提交记录 |
 | `GET /api/fortune/{sign}`、`GET /api/quotes/daily` | 每日运势与语录，支持 `day=YYYY-MM-DD` 查询过去 30 天 |
 | `GET /actuator/health` | 应用健康状态，Redis 未纳入此检查 |
 
@@ -318,12 +385,13 @@ MySQL 存储业务记录。Flyway 在应用启动时按顺序执行迁移。升�
 | V7 | 按日期保存每日语录 |
 | V8 | 人生 RPG 角色、目标、关卡、任务与习惯关联、周复盘 |
 | V9 | 地球Online 账号存档与选择记录 |
+| V10 | 算法练习进度、收藏、笔记和提交记录 |
 
 教务看板按实例和数据版本缓存 5 分钟。文章详情缓存 10 分钟，读取前会在 MySQL 验证公开状态。每日运势缓存 12 小时，语录缓存 24 小时。Redis 不可用时可从 MySQL 读取或重新计算。恢复数据库后应清理对应实例的旧统计缓存。
 
 ## 部署配置
 
-正式部署时，先创建独立的 MySQL 数据库和专用账号，准备受保护的 Redis。通过部署环境注入以下配置，再运行 `java -jar server/target/zhixu-1.8.0.jar`。首次启动由 Flyway 建表并创建 `admin`，首次登录改密后移除引导密码。
+正式部署时，先创建独立的 MySQL 数据库和专用账号，准备受保护的 Redis。通过部署环境注入以下配置，再运行 `java -jar server/target/zhixu-1.10.0.jar`。首次启动由 Flyway 建表并创建 `admin`，首次登录改密后移除引导密码。
 
 | 环境变量 | 默认值或要求 |
 | --- | --- |
