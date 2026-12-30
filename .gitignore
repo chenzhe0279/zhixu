@@ -2,6 +2,7 @@
 .env
 server/target/
 web/dist/
+web/public/practice-runtime/python/
 web/node_modules/
 *.log
 *.iml

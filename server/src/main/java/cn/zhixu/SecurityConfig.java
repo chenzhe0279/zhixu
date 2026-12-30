@@ -50,18 +50,24 @@ class SecurityConfig {
         return http
             .requestCache(cache -> cache.disable())
             .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives(
-                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")))
+                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"))
+                .addHeaderWriter((request, response) -> {
+                    if (request.getServletPath().matches("/assets/java-judge-[A-Za-z0-9_-]+\\.js"))
+                        response.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self' 'unsafe-eval'; connect-src 'self'");
+                    if (request.getServletPath().matches("/assets/judge-[A-Za-z0-9_-]+\\.js"))
+                        response.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'");
+                }))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/index.html", "/assets/**", "/favicon.svg", "/campus.svg", "/error",
                         "/actuator/health", "/api/csrf", "/api/login").permitAll()
-                .requestMatchers(HttpMethod.GET, "/space.svg", "/covers/**", "/quotes/*.webp", "/campus", "/campus/", "/blog", "/blog/**", "/apps/**",
+                .requestMatchers(HttpMethod.GET, "/space.svg", "/covers/**", "/quotes/*.webp", "/practice-runtime/**", "/campus", "/campus/", "/blog", "/blog/**", "/apps/**",
                         "/api/session", "/api/quotes/daily", "/api/fortune/*", "/api/blog/posts", "/api/blog/posts/{id}", "/api/blog/profile", "/api/blog/catalog").permitAll()
                 .requestMatchers("/api/blog/admin/**").access((principal, req) ->
                         new AuthorizationDecision(blogAccess.isOwner(principal.get())))
                 .requestMatchers("/api/blog/**").denyAll()
                 .requestMatchers("/api/accounts/**", "/api/audit/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/earth/play").permitAll()
-                .requestMatchers("/api/planner/**", "/api/rpg/**", "/api/earth/**").authenticated()
+                .requestMatchers("/api/planner/**", "/api/rpg/**", "/api/earth/**", "/api/practice/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                 .requestMatchers(HttpMethod.PUT, "/api/password", "/api/arcade/best").authenticated()
                 .requestMatchers("/api/enrollments/**").hasAnyRole("ADMIN","STAFF")

@@ -1,5 +1,5 @@
 import { defineAsyncComponent, type Component } from 'vue'
-import { BookOpenText, GraduationCap, Gamepad2, ListChecks, Sparkles, Sun, Swords, Earth } from '@lucide/vue'
+import { BookOpenText, GraduationCap, Gamepad2, ListChecks, Sparkles, Sun, Swords, Earth, CodeXml } from '@lucide/vue'
 
 export type SpaceApp = {
   id: string
@@ -102,6 +102,17 @@ export const modules: SpaceApp[] = [
     accent: '#2275c0',
     access: 'public',
     load: () => import('./EarthOnline.vue'),
+  },
+  {
+    id: 'practice',
+    title: '算法练习场',
+    description: '分专题刷题、在线运行与题解',
+    path: '/apps/practice',
+    image: '/covers/practice.webp',
+    icon: CodeXml,
+    accent: '#355adb',
+    access: 'public',
+    load: () => import('./Practice.vue'),
   },
 ]
 
